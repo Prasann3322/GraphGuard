@@ -1,0 +1,36 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+
+# Downloaded datasets
+data/
+
+# Graph archives pending redistribution review
+graphs/*.pth
+
+# Temporary files and backups
+*.zip
+*.log
+*.tmp
