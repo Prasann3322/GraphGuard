@@ -1,0 +1,98 @@
+{
+    "project": {
+        "name": "GraphGuard",
+        "title": "Structural Robustness Analysis of Graph Convolutional Networks",
+        "study_type": "Empirical Graph ML robustness study",
+        "exported_at": "2026-12-27T13:11:59.467994+00:00"
+    },
+    "dataset": {
+        "name": "Cora",
+        "num_nodes": 2708,
+        "num_features": 1433,
+        "num_classes": 7,
+        "directed_edge_entries": 10556,
+        "unique_undirected_edges": 5278,
+        "train_nodes": 140,
+        "validation_nodes": 500,
+        "test_nodes": 1000,
+        "learning_setting": "Transductive node classification"
+    },
+    "model": {
+        "architecture": "Two-layer GCN",
+        "hidden_channels": 16,
+        "activation": "ReLU",
+        "feature_dropout": 0.5,
+        "edge_dropout_probabilities": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4
+        ],
+        "selected_edge_dropout": 0.3,
+        "edge_dropout_applied_during": "Training only",
+        "force_undirected": true
+    },
+    "training": {
+        "optimizer": "Adam",
+        "learning_rate": 0.01,
+        "weight_decay": 0.0005,
+        "epochs": 200,
+        "loss": "CrossEntropyLoss",
+        "training_seeds": [
+            42,
+            123,
+            2024,
+            7,
+            99
+        ],
+        "checkpoint_selection": "Highest clean validation accuracy",
+        "dropout_selection": "Highest mean corrupted validation accuracy",
+        "total_trained_models": 25
+    },
+    "corruption": {
+        "types": [
+            "add",
+            "remove"
+        ],
+        "noise_levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3
+        ],
+        "realizations_per_condition": 5,
+        "validation_graphs": 40,
+        "test_graphs": 40,
+        "noise_reference": "Original unique undirected edge count",
+        "corruption_type": "Random non-adversarial structural corruption"
+    },
+    "evaluation": {
+        "metrics": [
+            "Accuracy",
+            "Macro F1"
+        ],
+        "validation_evaluations": 1025,
+        "test_evaluations": 410,
+        "total_evaluations": 1435,
+        "statistical_method": "Paired Student t-confidence intervals",
+        "confidence_level": 0.95,
+        "statistical_unit": "Training seed",
+        "multiple_comparison_correction": false,
+        "robustness_definition": "Clean performance minus corrupted performance"
+    },
+    "limitations": [
+        "Single benchmark dataset",
+        "Five training seeds",
+        "Random rather than adversarial corruption",
+        "Confidence intervals conditional on fixed corruption samples",
+        "Confidence intervals are exploratory and unadjusted",
+        "Test set inspected during preliminary experiments",
+        "No statistically established robustness improvement"
+    ],
+    "environment": {
+        "python_version": "3.13.18",
+        "operating_system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "device": "cpu"
+    }
+}
