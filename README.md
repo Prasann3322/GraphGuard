@@ -430,4 +430,4 @@ GitHub: [Prasann3322](https://github.com/Prasann3322)
 
 ## Research Report
 
-[Read the full research report (PDF)](docs/GraphGuard_Research_Report.pdf)
+[Read the full research report (PDF)](docs/GraphGuard_Final_Research_Report.pdf)
